@@ -1,0 +1,29 @@
+server:
+  port: 9090
+spring:
+  datasource:
+    driverClassName: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://192.168.56.100:3306/lyfliving_commodity?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: root
+  cloud:
+    alicloud:
+      oss:
+        endpoint: 'oss-cn-chengdu.aliyuncs.com'
+        bucket: 'lyf10000'
+      access-key: 'LTAI5t7EZ5pD5WgoPkdHURtr'
+      secret-key: '1RqQDujhi4cn7paHG3VCLPmtomk4cS'
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+  application:
+    name: lyfliving-commodity
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-value: 0
+      logic-not-delete-value: 1
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl

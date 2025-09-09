@@ -1,0 +1,4 @@
+package com.lyf.common.valid;
+
+public interface SaveGroup {
+}

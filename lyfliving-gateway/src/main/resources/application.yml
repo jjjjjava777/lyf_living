@@ -1,0 +1,37 @@
+server:
+  port: 5050
+spring:
+  cloud:
+    nacos:
+      discovery:
+        server-addr: localhost:8848
+    gateway:
+      routes:
+#        - id: test01_route
+#          uri: http://localhost:9090
+#          predicates:
+#            - Path=/commodity/brand/**
+#        - id: test02_route
+#          uri: http://news.baidu.com
+#          predicates:
+#            - Path=/news
+        - id: service_route
+          uri: lb://lyfliving-service
+          predicates:
+            - Path=/api/service/**
+          filters:
+            - RewritePath=/api/service/(?<segment>.*),/$\{segment}
+        - id: commodity_route
+          uri: lb://lyfliving-commodity
+          predicates:
+            - Path=/api/commodity/**
+          filters:
+            - RewritePath=/api/(?<segment>.*),/$\{segment}
+        - id: renrenfast_route
+          uri: lb://renren-fast
+          predicates:
+            - Path=/api/**
+          filters:
+            - RewritePath=/api/(?<segment>.*),/renren-fast/$\{segment}
+  application:
+    name: lyfliving-gateway
