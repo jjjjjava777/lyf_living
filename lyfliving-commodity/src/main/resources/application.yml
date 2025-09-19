@@ -11,8 +11,8 @@ spring:
       oss:
         endpoint: 'oss-cn-chengdu.aliyuncs.com'
         bucket: 'lyf10000'
-      access-key: 'LTAI5t7EZ5pD5WgoPkdHURtr'
-      secret-key: '1RqQDujhi4cn7paHG3VCLPmtomk4cS'
+      access-key: ''
+      secret-key: ''
     nacos:
       discovery:
         server-addr: localhost:8848
